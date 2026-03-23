@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" name="viewport"/>
+  <title>Carhartt Order Flow</title>
+  <link href="manifest.json" rel="manifest"/>
+  <link href="icon-192.png" rel="apple-touch-icon"/>
+  <meta content="#0F0D0B" name="theme-color"/>
+  <meta content="yes" name="mobile-web-app-capable"/>
+  <meta content="yes" name="apple-mobile-web-app-capable"/>
+  <meta content="black-translucent" name="apple-mobile-web-app-status-bar-style"/>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,400;0,600;0,700;0,800;0,900;1,700&family=Barlow:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet"/>
+  <link href="style.css" rel="stylesheet"/>
+</head>
+<body>
+
+  <div class="app-header">
+    <button class="back-btn" id="backBtn">‹ BACK</button>
+    <div class="header-wordmark" id="hWordmark">CARHARTT</div>
+    <div class="header-sep" id="hSep"></div>
+    <div class="header-title" id="hTitle">ORDER PROCESS FLOW</div>
+    <button class="htm-header-btn" id="searchBtn">🔍</button>
+    <button class="htm-header-btn" id="htmBtn" style="margin-left:6px;">HTM <span style="font-size:11px;opacity:.7">›</span></button>
+    <button class="htm-header-btn" id="feesBtn" style="margin-left:6px;">FEES <span style="font-size:11px;opacity:.7">›</span></button>
+    <button class="htm-header-btn" id="tncBtn" style="margin-left:6px;">T&amp;C <span style="font-size:11px;opacity:.7">›</span></button>
+  </div>
+
+  <!-- HOME -->
+  <div class="screen active" id="sHome">
+    <div class="home-banner">
+      <div class="home-ref">DOC-REF · AL-CHT-FLOW-V13 · FA26 / SP27 · PD MANUAL V2.2 + TESTING V1.4 + SUPPLIER INTRO V1.0 + FINAL AUDIT V8 + FGM V2</div>
+      <div class="home-title-main">ORDER<br/><em>PROCESS</em><br/>FLOW</div>
+      <div class="home-sub">Apparel Links × Carhartt Vendor Reference</div>
+    </div>
+    <div class="index-label">SECTION INDEX — 4 PHASES</div>
+    <div id="homeCards"></div>
+  </div>
+
+  <!-- PHASE -->
+  <div class="screen" id="sPhase">
+    <div id="phaseContent"></div>
+  </div>
+
+  <!-- HTM MANUAL -->
+  <div class="screen" id="sHtm">
+    <div class="htm-header">
+      <div class="htm-search-wrap">
+        <input class="htm-search" id="htmSearch" placeholder="Search code or body area… e.g. 500.01 or Chest" type="search"/>
+        <button class="htm-search-clear" id="htmClear">✕</button>
+      </div>
+      <div class="htm-cats" id="htmCats"></div>
+    </div>
+    <div class="htm-results-info" id="htmInfo"></div>
+    <div class="htm-list" id="htmList"></div>
+  </div>
+
+  <!-- FEES -->
+  <div class="screen" id="sFees">
+    <div class="fees-header">
+      <div class="fees-toggle" id="feesToggle">
+        <button class="fees-tab active" id="tabFabric">FABRIC</button>
+        <button class="fees-tab" id="tabGarment">GARMENT</button>
+      </div>
+      <div class="fees-search-wrap">
+        <input class="htm-search" id="feesSearch" placeholder="Search tests… e.g. Colorfastness, pH" type="search"/>
+        <button class="htm-search-clear" id="feesClear">✕</button>
+      </div>
+      <div class="htm-cats" id="feesCats"></div>
+    </div>
+    <div class="htm-results-info" id="feesInfo"></div>
+    <div id="feesList"></div>
+  </div>
+
+  <!-- T&C -->
+  <div class="screen" id="sTnc">
+    <div class="fees-header">
+      <div class="fees-search-wrap">
+        <input class="htm-search" id="tncSearch" placeholder="Search articles… e.g. Warranty, Payment, FOB" type="search"/>
+        <button class="htm-search-clear" id="tncClear">✕</button>
+      </div>
+      <div class="htm-cats" id="tncCats"></div>
+    </div>
+    <div class="htm-results-info" id="tncInfo"></div>
+    <div id="tncList"></div>
+  </div>
+
+  <!-- GLOBAL SEARCH -->
+  <div class="screen" id="sSearch">
+    <div class="fees-header">
+      <div class="fees-search-wrap" style="width:100%">
+        <input class="htm-search" id="globalSearchInput"
+               placeholder="Search everything… Phase · HTM · Fees · T&amp;C"
+               type="search" autocomplete="off" autocorrect="off" spellcheck="false"/>
+        <button class="htm-search-clear" id="globalSearchClear">✕</button>
+      </div>
+    </div>
+    <div class="htm-results-info" id="searchInfo">Type 2+ characters to search across all sections</div>
+    <div id="searchResults"></div>
+  </div>
+
+  <!-- MODAL -->
+  <div class="overlay" id="overlay"></div>
+  <div class="modal" id="modal">
+    <div class="modal-drag"></div>
+    <div class="modal-scroll">
+      <div class="modal-head" id="mHead"></div>
+      <div class="modal-body" id="mBody"></div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn-close" id="btnClose">CLOSE</button>
+    </div>
+  </div>
+
+  <!-- LIGHTBOX -->
+  <div class="lightbox" id="lightbox">
+    <button class="lightbox-close" id="lightboxClose">✕</button>
+    <img alt="" class="lightbox-img" id="lightboxImg" src=""/>
+    <div class="lightbox-label" id="lightboxLabel"></div>
+  </div>
+
+  <!-- DATA FILES (order matters: imgs → data → fees → tnc → pom → app) -->
+  <script src="imgs.js"></script>
+  <script src="data.js"></script>
+  <script src="fees-data.js"></script>
+  <script src="tnc-data.js"></script>
+  <script src="pom-data.js"></script>
+  <script src="app.js"></script>
+
+</body>
+</html>
